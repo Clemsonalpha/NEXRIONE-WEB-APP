@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXRIONE Qi · Services — Software, AI, Cyber & Data</title>
+    <meta
+      name="description"
+      content="Nexrione delivers comprehensive IT services including software design and development, AI solutions, big data analytics, cybersecurity, and data backup and recovery."
+    />
+    <meta property="og:title" content="NEXRIONE Qi · Services" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nexus-africa.tech/services" />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1639322537228-f710d846310a?w=1200"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --primary: #0284c7;
+        --primary-dark: #0369a1;
+        --secondary: #6b7280;
+        --background: #ffffff;
+        --surface: #f9fafb;
+        --text-primary: #111827;
+        --text-secondary: #4b5563;
+        --text-tertiary: #9ca3af;
+        --border-light: #f3f4f6;
+        --border-medium: #e5e7eb;
+        --card-bg: #ffffff;
+        --glass-bg: rgba(255, 255, 255, 0.9);
+        --glass-border: rgba(2, 132, 199, 0.15);
+        --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        --glow: 0 0 30px rgba(2, 132, 199, 0.15);
+        --transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--background);
+        color: var(--text-primary);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      .container {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 5vw;
+      }
+
+      /* Navigation */
+      .navbar {
+        position: fixed;
+        top: 24px;
+        left: 5vw;
+        right: 5vw;
+        width: 90vw;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border-medium);
+        border-radius: 80px;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: var(--shadow);
+      }
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      .logo span {
+        color: var(--primary);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+      }
+      .nav-links a {
+        font-weight: 500;
+        position: relative;
+        text-decoration: none;
+        color: var(--text-secondary);
+        transition: var(--transition);
+      }
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: 0.2s;
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+      .menu-toggle {
+        display: none;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: var(--text-primary);
+      }
+      @media (max-width: 800px) {
+        .nav-links {
+          display: none;
+        }
+        .menu-toggle {
+          display: block;
+        }
+      }
+
+      /* Page Header */
+      .page-header {
+        padding-top: 160px;
+        padding-bottom: 60px;
+      }
+      .page-header h1 {
+        font-size: clamp(3rem, 12vw, 5rem);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        color: var(--text-primary);
+      }
+      .page-header .breadcrumb {
+        color: var(--primary);
+        font-size: 1rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+      .page-header p {
+        color: var(--text-secondary);
+      }
+
+      /* Service Blocks */
+      .service-block {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4rem;
+        margin: 6rem 0;
+        background: var(--surface);
+        border-radius: 48px;
+        padding: 3rem;
+        border: 1px solid var(--border-medium);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+      .service-block:hover {
+        border-color: var(--primary);
+        box-shadow: 0 30px 60px -12px rgba(2, 132, 199, 0.15);
+      }
+      .service-block:nth-child(even) {
+        flex-direction: row-reverse;
+      }
+      .service-content {
+        flex: 1 1 400px;
+      }
+      .service-content h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--text-primary);
+      }
+      .service-content p {
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+      .service-content .features {
+        list-style: none;
+      }
+      .service-content .features li {
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: var(--text-secondary);
+      }
+      .service-content .features i {
+        color: var(--primary);
+        width: 24px;
+      }
+      .service-visual {
+        flex: 1 1 300px;
+        min-height: 300px;
+        background: var(--card-bg);
+        border-radius: 32px;
+        border: 1px solid var(--border-light);
+        overflow: hidden;
+        transition: var(--transition);
+      }
+      .service-visual:hover {
+        border-color: var(--primary);
+        transform: scale(1.02);
+        box-shadow: var(--glow);
+      }
+      .service-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 32px;
+        transition: var(--transition);
+      }
+      .service-visual img:hover {
+        transform: scale(1.05);
+      }
+
+      /* Glass Card */
+      .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(16px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: 32px;
+        padding: 3.5rem;
+        box-shadow: var(--shadow);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 40px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: var(--transition);
+        border: 1px solid var(--border-medium);
+        background: var(--card-bg);
+        color: var(--text-primary);
+        text-decoration: none;
+        box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: scale(1.05);
+        box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.3);
+      }
+      .btn-outline:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: scale(1.05);
+        box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.1);
+      }
+
+      /* Canvas */
+      #services-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.5;
+      }
+
+      /* CTA */
+      .services-cta {
+        background: linear-gradient(145deg, var(--surface), #ffffff);
+        border-radius: 48px 48px 0 0;
+        padding: 5rem 5vw;
+        text-align: center;
+        margin-top: 6rem;
+        border-top: 1px solid var(--border-medium);
+      }
+
+      footer {
+        text-align: center;
+        padding: 2rem;
+        border-top: 1px solid var(--border-light);
+        color: var(--text-secondary);
+      }
+
+      [data-scroll] {
+        opacity: 0;
+        y: 40;
+        transition: all 0.8s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">NEXRIONE Qi</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <canvas id="services-canvas"></canvas>
+
+    <div class="container page-header">
+      <div class="breadcrumb">OUR SERVICES</div>
+      <h1>Comprehensive Technology Solutions<br />for the Digital Age</h1>
+      <p style="font-size: 1.4rem; max-width: 800px">
+        From strategic consultation to implementation and security, Nexrione
+        delivers end-to-end expertise across software, data, AI, and
+        cybersecurity.
+      </p>
+    </div>
+
+    <!-- Software Design & Development -->
+    <div class="container" data-scroll>
+      <div class="service-block">
+        <div class="service-content">
+          <h2>Software Design & Development</h2>
+          <p>
+            We design and build custom software solutions across web, mobile,
+            and enterprise environments, optimized for performance, scalability,
+            and maintainability.
+          </p>
+          <ul class="features">
+            <li>
+              <i class="fas fa-check-circle"></i> Full-stack web and mobile
+              applications
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Enterprise software
+              architecture
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> API design and microservices
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Legacy system modernization
+            </li>
+          </ul>
+        </div>
+        <div class="service-visual">
+          <img src="/images/software.jpg" alt="Software Development" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Software Consultation -->
+    <div class="container" data-scroll>
+      <div class="service-block">
+        <div class="service-visual">
+          <img src="/images/softwareDev.jpg" alt="Software Consultation" />
+        </div>
+        <div class="service-content">
+          <h2>Software Design & Development Consultation</h2>
+          <p>
+            Strategic advisory services to help organizations plan, architect,
+            and optimize software systems before development begins.
+          </p>
+          <ul class="features">
+            <li>
+              <i class="fas fa-check-circle"></i> Technology stack selection
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Architecture planning and
+              review
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Development roadmap creation
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Cost and timeline estimation
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Big Data Analytics -->
+    <div class="container" data-scroll>
+      <div class="service-block">
+        <div class="service-content">
+          <h2>Big Data Analytics</h2>
+          <p>
+            We design and implement analytics infrastructures capable of
+            processing and analyzing large-scale data to generate insights,
+            forecasts, and strategic intelligence.
+          </p>
+          <ul class="features">
+            <li>
+              <i class="fas fa-check-circle"></i> Data lakehouse architecture
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Real-time streaming analytics
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Predictive modeling at scale
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Data visualization and
+              dashboards
+            </li>
+          </ul>
+        </div>
+        <div class="service-visual">
+          <img src="images\bgdata.jpeg" alt="Big Data Analytics" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Big Data Consultation -->
+    <div class="container" data-scroll>
+      <div class="service-block">
+        <div class="service-visual">
+          <img src="images\bigccn.jpeg" alt="Data Consultation" />
+        </div>
+        <div class="service-content">
+          <h2>Big Data Analytics Consultation</h2>
+          <p>
+            Our consultants assist with analytics strategy, data pipelines, data
+            governance, and analytics system architecture.
+          </p>
+          <ul class="features">
+            <li>
+              <i class="fas fa-check-circle"></i> Analytics strategy development
+            </li>
+            <li><i class="fas fa-check-circle"></i> Data pipeline design</li>
+            <li>
+              <i class="fas fa-check-circle"></i> Data governance frameworks
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Technology selection and
+              implementation
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cybersecurity Services -->
+    <div class="container" data-scroll>
+      <div class="service-block">
+        <div class="service-content">
+          <h2>Cybersecurity Services</h2>
+          <p>
+            Comprehensive cybersecurity solutions designed to protect digital
+            assets across networks, applications, and cloud environments.
+          </p>
+          <ul class="features">
+            <li>
+              <i class="fas fa-check-circle"></i> Cybersecurity analytics
+              services
+            </li>
+            <li><i class="fas fa-check-circle"></i> Penetration testing</li>
+            <li>
+              <i class="fas fa-check-circle"></i> Incident response and threat
+              mitigation
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Network security solutions
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Cloud security solutions
+            </li>
+          </ul>
+        </div>
+        <div class="service-visual">
+          <img src="images\foke.jpeg" alt="Cybersecurity" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Cybersecurity Consultation -->
+    <div class="container" data-scroll>
+      <div class="service-block">
+        <div class="service-visual">
+          <img src="images\prot1.jpeg" alt="Security Consultation" />
+        </div>
+        <div class="service-content">
+          <h2>Cybersecurity Consultation</h2>
+          <p>
+            Advisory services to assess vulnerabilities, design security
+            architectures, and prepare organizations for cyber threats.
+          </p>
+          <ul class="features">
+            <li>
+              <i class="fas fa-check-circle"></i> Risk assessments and
+              vulnerability analysis
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Security architecture design
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Penetration testing strategy
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Incident readiness planning
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Analytics -->
+    <div class="container" data-scroll>
+      <div class="service-block">
+        <div class="service-content">
+          <h2>Data Analytics</h2>
+          <p>
+            Actionable dashboards, business intelligence systems, and analytics
+            tools supporting real-time and strategic decision-making.
+          </p>
+          <ul class="features">
+            <li>
+              <i class="fas fa-check-circle"></i> Business intelligence
+              dashboards
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Real-time performance
+              monitoring
+            </li>
+            <li><i class="fas fa-check-circle"></i> Custom analytics tools</li>
+            <li>
+              <i class="fas fa-check-circle"></i> Data visualization and
+              reporting
+            </li>
+          </ul>
+        </div>
+        <div class="service-visual">
+          <img src="images\datnly.jpeg" alt="Data Analytics" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Backup & Recovery -->
+    <div class="container" data-scroll>
+      <div class="service-block">
+        <div class="service-visual">
+          <img src="/images/backup.jpg" alt="Backup & Recovery" />
+        </div>
+        <div class="service-content">
+          <h2>Data Backup & Recovery</h2>
+          <p>
+            Secure data backup solutions and disaster recovery strategies
+            ensuring data availability and operational resilience.
+          </p>
+          <ul class="features">
+            <li>
+              <i class="fas fa-check-circle"></i> Automated backup systems
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Disaster recovery planning
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Business continuity solutions
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Data restoration and testing
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Solutions -->
+    <div class="container" data-scroll>
+      <div class="service-block">
+        <div class="service-content">
+          <h2>Artificial Intelligence Solutions</h2>
+          <p>
+            AI-powered systems that automate processes, enhance intelligence,
+            and improve operational efficiency.
+          </p>
+          <ul class="features">
+            <li>
+              <i class="fas fa-check-circle"></i> AI System Design & Development
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> AI Automation Integration
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> AI Model Training &
+              Consultation
+            </li>
+          </ul>
+        </div>
+        <div class="service-visual">
+          <img src="images\nexi.jpeg" alt="AI Solutions" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Integrated by Design -->
+    <div class="container" style="margin: 6rem auto" data-scroll>
+      <div class="glass-card" style="text-align: center">
+        <i
+          class="fas fa-cubes"
+          style="font-size: 4rem; color: var(--primary); margin-bottom: 2rem"
+        ></i>
+        <h2
+          style="
+            font-size: 2.4rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+          "
+        >
+          Integrated by Design
+        </h2>
+        <p
+          style="max-width: 700px; margin: 0 auto; color: var(--text-secondary)"
+        >
+          Every service is built to work together: AI needs secure data,
+          cybersecurity protects analytics, and recovery underpins it all.
+          That's the Nexrione fabric.
+        </p>
+      </div>
+    </div>
+
+    <!-- Final CTA -->
+    <div class="services-cta" data-scroll>
+      <h2
+        style="
+          font-size: clamp(2rem, 6vw, 4rem);
+          color: var(--text-primary);
+          margin-bottom: 2rem;
+        "
+      >
+        Ready to Transform Your Technology?
+      </h2>
+      <div
+        style="
+          display: flex;
+          gap: 20px;
+          justify-content: center;
+          flex-wrap: wrap;
+        "
+      >
+        <a href="contact.html" class="btn btn-primary">Get a Consultation</a>
+        <a href="products.html" class="btn btn-outline">Explore Platforms →</a>
+      </div>
+    </div>
+
+    <footer>
+      <p>© NEXRIONE Qi — intelligence, security, scale.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+    <script>
+      const canvas = document.getElementById("services-canvas");
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000,
+      );
+      camera.position.z = 60;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const particlesGeo = new THREE.BufferGeometry();
+      const count = 1200;
+      const pos = new Float32Array(count * 3);
+
+      for (let i = 0; i < count * 3; i += 3) {
+        pos[i] = (Math.random() - 0.5) * 200;
+        pos[i + 1] = (Math.random() - 0.5) * 120;
+        pos[i + 2] = (Math.random() - 0.5) * 100;
+      }
+
+      particlesGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+
+      const particlesMat = new THREE.PointsMaterial({
+        color: 0x0284c7,
+        size: 1.2, // 🔥 increased
+        transparent: true,
+        opacity: 0.7, // 🔥 increased
+        blending: THREE.AdditiveBlending,
+      });
+
+      const particles = new THREE.Points(particlesGeo, particlesMat);
+      scene.add(particles);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        particles.rotation.y += 0.001;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    </script>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+      document.querySelectorAll("[data-scroll]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 50 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 85%",
+              toggleActions: "play none none none",
+            },
+          },
+        );
+      });
+      document.querySelector(".menu-toggle")?.addEventListener("click", () => {
+        alert("Mobile navigation ready — fully responsive.");
+      });
+    </script>
+  </body>
+</html>
